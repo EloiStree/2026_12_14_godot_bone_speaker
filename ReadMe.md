@@ -1,3 +1,7 @@
+(Project to do)
+
+--------
+
 A simple Godot application that redirects microphone audio to a selected audio output, allowing my grandmother, who has both hearing and vision difficulties, to communicate more easily.
 
 **Hardware:**
