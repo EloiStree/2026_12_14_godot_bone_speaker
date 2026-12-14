@@ -1,0 +1,217 @@
+[gd_scene format=3 uid="uid://chx4qc56bhjhe"]
+
+[ext_resource type="Script" uid="uid://dpljakejvpfe0" path="res://_/main.gd" id="1_script"]
+
+[sub_resource type="Gradient" id="Gradient_handle"]
+offsets = PackedFloat32Array(0, 0.92, 0.98)
+colors = PackedColorArray(0.08, 0.35, 0.28, 1, 0.08, 0.35, 0.28, 1, 0.08, 0.35, 0.28, 0)
+
+[sub_resource type="GradientTexture2D" id="Texture_handle"]
+gradient = SubResource("Gradient_handle")
+width = 68
+height = 68
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_grabber"]
+bg_color = Color(0.13, 0.46, 0.38, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_slider"]
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.75, 0.8, 0.77, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_hover"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.92, 0.97, 0.95, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.08, 0.39, 0.32, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_field"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 0.41, 0.39, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="Theme" id="Theme_main"]
+default_font_size = 48
+HSlider/icons/grabber = SubResource("Texture_handle")
+HSlider/icons/grabber_disabled = SubResource("Texture_handle")
+HSlider/icons/grabber_highlight = SubResource("Texture_handle")
+HSlider/styles/grabber_area = SubResource("StyleBox_grabber")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBox_grabber")
+HSlider/styles/slider = SubResource("StyleBox_slider")
+OptionButton/colors/font_color = Color(0.1, 0.16, 0.14, 1)
+OptionButton/colors/font_hover_color = Color(0.06, 0.25, 0.2, 1)
+OptionButton/colors/font_pressed_color = Color(0.06, 0.25, 0.2, 1)
+OptionButton/styles/hover = SubResource("StyleBox_hover")
+OptionButton/styles/normal = SubResource("StyleBox_field")
+OptionButton/styles/pressed = SubResource("StyleBox_hover")
+
+[node name="Main" type="Control" unique_id=1155056170]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_main")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="." unique_id=67224072]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.95, 0.96, 0.93, 1)
+
+[node name="Scroll" type="ScrollContainer" parent="." unique_id=1337096141]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="Margin" type="MarginContainer" parent="Scroll" unique_id=21633909]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 64
+
+[node name="Content" type="VBoxContainer" parent="Scroll/Margin" unique_id=513584427]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="Scroll/Margin/Content" unique_id=1074509537]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1, 0.18, 0.15, 1)
+theme_override_font_sizes/font_size = 72
+text = "Sound connection"
+
+[node name="Subtitle" type="Label" parent="Scroll/Margin/Content" unique_id=1621421514]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32, 0.38, 0.35, 1)
+theme_override_font_sizes/font_size = 42
+text = "Microphone to speaker"
+
+[node name="SpaceTop" type="Control" parent="Scroll/Margin/Content" unique_id=1568308336]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+
+[node name="MicrophoneLabel" type="Label" parent="Scroll/Margin/Content" unique_id=1030683958]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1, 0.18, 0.15, 1)
+theme_override_font_sizes/font_size = 60
+text = "Microphone"
+
+[node name="MicrophoneDevice" type="OptionButton" parent="Scroll/Margin/Content" unique_id=121105360]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+clip_text = true
+fit_to_longest_item = false
+
+[node name="MicrophoneVolumeHeader" type="HBoxContainer" parent="Scroll/Margin/Content" unique_id=1731311649]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Scroll/Margin/Content/MicrophoneVolumeHeader" unique_id=320534352]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.22, 0.3, 0.26, 1)
+text = "Microphone volume"
+
+[node name="Value" type="Label" parent="Scroll/Margin/Content/MicrophoneVolumeHeader" unique_id=1693222559]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22, 0.3, 0.26, 1)
+text = "70%"
+
+[node name="MicrophoneVolume" type="HSlider" parent="Scroll/Margin/Content" unique_id=548598268]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+value = 70.0
+
+[node name="SpaceMiddle" type="Control" parent="Scroll/Margin/Content" unique_id=1302512967]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+
+[node name="SpeakerLabel" type="Label" parent="Scroll/Margin/Content" unique_id=1257291976]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1, 0.18, 0.15, 1)
+theme_override_font_sizes/font_size = 60
+text = "Speaker"
+
+[node name="SpeakerDevice" type="OptionButton" parent="Scroll/Margin/Content" unique_id=920968950]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+clip_text = true
+fit_to_longest_item = false
+
+[node name="SpeakerVolumeHeader" type="HBoxContainer" parent="Scroll/Margin/Content" unique_id=1545444106]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Scroll/Margin/Content/SpeakerVolumeHeader" unique_id=677571414]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.22, 0.3, 0.26, 1)
+text = "Speaker volume"
+
+[node name="Value" type="Label" parent="Scroll/Margin/Content/SpeakerVolumeHeader" unique_id=794122943]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22, 0.3, 0.26, 1)
+text = "70%"
+
+[node name="SpeakerVolume" type="HSlider" parent="Scroll/Margin/Content" unique_id=2088003384]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+value = 70.0
+
+[node name="Status" type="Label" parent="Scroll/Margin/Content" unique_id=1159333198]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.38, 0.3, 0.22, 1)
+theme_override_font_sizes/font_size = 36
+text = "Keep the microphone away from the speaker to avoid feedback."
+autowrap_mode = 2
+
+[node name="MicrophonePlayer" type="AudioStreamPlayer" parent="." unique_id=1929523212]
+
+[connection signal="item_selected" from="Scroll/Margin/Content/MicrophoneDevice" to="." method="_on_microphone_device_selected"]
+[connection signal="value_changed" from="Scroll/Margin/Content/MicrophoneVolume" to="." method="_on_microphone_volume_changed"]
+[connection signal="item_selected" from="Scroll/Margin/Content/SpeakerDevice" to="." method="_on_speaker_device_selected"]
+[connection signal="value_changed" from="Scroll/Margin/Content/SpeakerVolume" to="." method="_on_speaker_volume_changed"]
